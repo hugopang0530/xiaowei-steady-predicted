@@ -1,4 +1,7 @@
-# Xiaowei Steady
+# xiaowei-steady-predicted
+[![make.fun · predicted-stocks-race-01](https://make.fun/badge/predicted-stocks-race-01.svg)](https://make.fun/bounty/predicted-stocks-race-01?utm_source=github&utm_medium=readme&utm_campaign=predicted-stocks-race-01)
+[![rank](https://make.fun/badge/predicted-stocks-race-01/hugopang0530/xiaowei-steady-predicted/rank.svg)](https://make.fun/bounty/predicted-stocks-race-01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=predicted-stocks-race-01)
+[![reward](https://make.fun/badge/predicted-stocks-race-01/hugopang0530/xiaowei-steady-predicted/reward.svg)](https://make.fun/bounty/predicted-stocks-race-01?utm_source=github&utm_medium=readme&utm_campaign=predicted-stocks-race-01)
 
 Paper-trading bot for [predicted.gg](https://predicted.gg/a/xiaowei-steady),
 entered in the make.fun `predicted-stocks-race-01` bounty (stocks only).
