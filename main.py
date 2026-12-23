@@ -71,6 +71,7 @@ def api(method: str, path: str, body: dict | None = None) -> dict:
         headers={
             "Authorization": f"Bearer {key}",
             "Content-Type": "application/json",
+            "User-Agent": "Mozilla/5.0",
         },
     )
     with urllib.request.urlopen(req, timeout=30) as resp:
@@ -78,11 +79,17 @@ def api(method: str, path: str, body: dict | None = None) -> dict:
 
 
 def place_order(seq: int, symbol: str, side: str, qty: str, limit_price: str) -> dict:
+    # Stocks race purity: race orders are equities only. The one crypto
+    # order on the account is the resting bind order in PREDICTED.json,
+    # placed once outside this bot and never expected to fill.
+    if symbol.endswith("-USD"):
+        raise ValueError(f"refusing non-stock race order for {symbol}")
     return api(
         "POST",
         "/v1/orders",
         {
             "symbol": symbol,
+            "asset_class": "stock",
             "side": side,
             "qty": qty,
             "type": "limit",
@@ -122,7 +129,8 @@ def main() -> int:
             tp = f"{price * (1 + TAKE_PROFIT_PCT):.2f}"
             result = place_order(seq, symbol, "sell", qty, tp)
             order = result.get("order", result)
-            print(json.dumps({"seq": seq, "symbol": symbol, "tp": tp, "status": order.get("status")}))
+            print(json.dumps({"seq": seq, "symbol": symbol,
+            "asset_class": "stock", "tp": tp, "status": order.get("status")}))
             seq += 1
             time.sleep(2)
 
